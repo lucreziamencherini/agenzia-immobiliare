@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:mvc="http://www.springframework.org/schema/mvc"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:context="http://www.springframework.org/schema/context"
+	xmlns:jee="http://www.springframework.org/schema/jee"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
+						http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context.xsd
+						http://www.springframework.org/schema/mvc https://www.springframework.org/schema/mvc/spring-mvc.xsd
+						http://www.springframework.org/schema/jee http://www.springframework.org/schema/jee/spring-jee.xsd">
+
+
+	<context:annotation-config />
+
+
+	<context:component-scan base-package="it.exolab.spring.controller" />
+
+
+	<mvc:annotation-driven />
+
+	<jee:jndi-lookup id="ruoloEJB"
+		jndi-name="java:global/ImmobiliareWEBEAR/Immobiliare/RuoloEJB!it.exolab.ejb.RuoloEJBLocal" />
+
+
+	<jee:jndi-lookup id="loginEJB"
+		jndi-name="java:global/ImmobiliareWEBEAR/Immobiliare/LoginEJB!it.exolab.ejb.LoginEJBLocal" />
+		
+
+	<jee:jndi-lookup id="amministratoreEJB"
+		jndi-name="java:global/ImmobiliareWEBEAR/Immobiliare/AmministratoreEJB!it.exolab.ejb.AmministratoreEJBLocal" />
+
+
+	<jee:jndi-lookup id="utenteEJB"
+		jndi-name="java:global/ImmobiliareWEBEAR/Immobiliare/UtenteEJB!it.exolab.ejb.UtenteEJBLocal" />
+		
+
+	<jee:jndi-lookup id="clienteEJB"
+		jndi-name="java:global/ImmobiliareWEBEAR/Immobiliare/ClienteEJB!it.exolab.ejb.ClienteEJBLocal" />
+		
+
+	<jee:jndi-lookup id="annuncioEJB"
+		jndi-name="java:global/ImmobiliareWEBEAR/Immobiliare/AnnuncioEJB!it.exolab.ejb.AnnuncioEJBLocal" />
+		
+
+	<jee:jndi-lookup id="cittaEJB"
+		jndi-name="java:global/ImmobiliareWEBEAR/Immobiliare/CittaEJB!it.exolab.ejb.CittaEJBLocal" />
+		
+
+	<jee:jndi-lookup id="tipologiaImmobileEJB"
+		jndi-name="java:global/ImmobiliareWEBEAR/Immobiliare/TipologiaImmobileEJB!it.exolab.ejb.TipologiaImmobileLocal" />
+		
+
+	<jee:jndi-lookup id="tipologiaAnnuncioEJB"
+		jndi-name="java:global/ImmobiliareWEBEAR/Immobiliare/TipologiaAnnuncioEJB!it.exolab.ejb.TipologiaAnnuncioLocal" />
+		
+
+
+	<bean
+		class="org.springframework.web.servlet.view.InternalResourceViewResolver">
+		<property name="prefix" value="/WEB-INF/views/" />
+		<property name="suffix" value=".jsp" />
+	</bean>
+
+</beans>

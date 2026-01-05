@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="it.exolab.mapper.AnnuncioMapper">
+
+
+	<insert id="insert" parameterType="it.exolab.model.Annuncio">
+		INSERT INTO annuncio (
+
+		citta_id,
+		utente_id,
+		tipologia_immobile_id,
+		tipologia_annuncio_id,
+		titolo,
+		descrizione,
+		spese_aggiuntive,
+		prezzo,
+		zona,
+		mq,
+		numero_stanze,
+		piano,
+		esiste_ascensore,
+		esiste_garage,
+		esiste_posto_auto_assegnato,
+		esiste_terrazzo,
+		numero_visualizzazioni 
+		
+		) VALUES (
+
+		#{citta_id},
+		#{utente_id},
+		#{tipologia_immobile_id},
+		#{tipologia_annuncio_id},
+		#{titolo},
+		#{descrizione},
+		#{spese_aggiuntive},
+		#{prezzo},
+		#{zona},
+		#{mq},
+		#{numero_stanze},
+		#{piano},
+		#{esiste_ascensore},
+		#{esiste_garage},
+		#{esiste_posto_auto_assegnato},
+		#{esiste_terrazzo},
+		#{numero_visualizzazioni} )
+	</insert>
+
+	<update id="update" parameterType="it.exolab.model.Annuncio">
+		UPDATE annuncio SET
+		citta_id = #{citta_id},
+		tipologia_immobile_id = #{tipologia_immobile_id},
+		tipologia_annuncio_id = #{tipologia_annuncio_id},
+		titolo = #{titolo},
+		descrizione = #{descrizione},
+		spese_aggiuntive = #{spese_aggiuntive},
+		prezzo = #{prezzo},
+		zona = #{zona},
+		mq = #{mq},
+		numero_stanze = #{numero_stanze},
+		piano = #{piano},
+		esiste_ascensore = #{esiste_ascensore},
+		esiste_garage = #{esiste_garage},
+		esiste_posto_auto_assegnato = #{esiste_posto_auto_assegnato},
+		esiste_terrazzo = #{esiste_terrazzo}
+		WHERE id = #{id}
+	</update>
+	
+	<delete id="delete" parameterType="Long">
+		DELETE FROM annuncio WHERE id = #{id}
+	</delete>
+
+	<select id="findById" parameterType="Long"
+		resultType="it.exolab.model.Annuncio">
+		SELECT * FROM annuncio WHERE id = #{id}
+	</select>
+
+	<select id="findAll" resultType="it.exolab.model.Annuncio">
+		SELECT * FROM annuncio
+	</select>
+
+	<update id="vendutoAffittato" parameterType="Long">
+		UPDATE annuncio
+		SET data_rimozione = NOW()
+		WHERE id = #{id}
+	</update>
+
+	<update id="incrementaVisua" parameterType="Long">
+		UPDATE annuncio
+		SET numero_visualizzazioni = numero_visualizzazioni + 1
+		WHERE id = #{id}
+	</update>
+
+	
+
+	<select id="findByUtenteId"
+		resultType="it.exolab.model.Annuncio" parameterType="Long">
+		SELECT * FROM annuncio
+		WHERE utente_id = #{utente_id}
+
+	</select>
+
+	<select id="findByFiltri" resultType="it.exolab.model.Annuncio"
+		parameterType="it.exolab.model.FiltroAnnuncio">
+		SELECT * FROM annuncio
+		<where>
+			data_rimozione IS NULL
+
+			<if test="tipologia_annuncio_id != null">
+				AND tipologia_annuncio_id = #{tipologia_annuncio_id}
+			</if>
+
+			<if test="tipologia_immobile_id != null">
+				AND tipologia_immobile_id = #{tipologia_immobile_id}
+			</if>
+
+			<if test="citta_id != null">
+				AND citta_id = #{citta_id}
+			</if>
+
+			<if test="prezzo_min != null">
+				AND prezzo &gt;= #{prezzo_min}
+			</if>
+
+			<if test="prezzo_max != null">
+				AND prezzo &lt;= #{prezzo_max}
+			</if>
+
+			<if test="mq_min != null">
+				AND mq &gt;= #{mq_min}
+			</if>
+
+			<if test="stanze_min != null">
+				AND numero_stanze &gt;= #{stanze_min}
+			</if>
+
+			<if test="esiste_ascensore != null and esiste_ascensore == 1">
+				AND esiste_ascensore = 1
+			</if>
+
+			<if test="esiste_garage != null and esiste_garage == 1">
+				AND esiste_garage = 1
+			</if>
+
+			<if test="esiste_terrazzo != null and esiste_terrazzo == 1">
+				AND esiste_terrazzo = 1
+			</if>
+
+			<if test="esiste_posto_auto != null and esiste_posto_auto == 1">
+				AND esiste_posto_auto_assegnato = 1
+			</if>
+
+			<if test="zona != null and zona != ''">
+				AND zona LIKE CONCAT('%', #{zona}, '%')
+			</if>
+
+			<if test="titolo != null and titolo != ''">
+				AND titolo LIKE CONCAT('%', #{titolo}, '%')
+			</if>
+
+			<if test="senza_spese != null and senza_spese == 1">
+				AND (spese_aggiuntive IS NULL OR spese_aggiuntive = '')
+			</if>
+		</where>
+
+		<choose>
+			<when test="ordinamento == 'vecchio'">
+				ORDER BY data_pubblicazione ASC
+			</when>
+			<otherwise>
+				ORDER BY data_pubblicazione DESC
+			</otherwise>
+		</choose>
+	</select>
+
+
+
+</mapper>

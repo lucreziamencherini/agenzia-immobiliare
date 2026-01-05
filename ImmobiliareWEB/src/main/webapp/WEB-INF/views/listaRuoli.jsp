@@ -1,0 +1,26 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Lista Ruoli</title>
+</head>
+<body>
+    <h1>Lista Ruoli</h1>
+    
+    <table border="1">
+        <tr>
+            <th>ID</th>
+            <th>Nome</th>
+        </tr>
+        <c:forEach var="ruolo" items="${ruoli}">
+            <tr>
+                <td>${ruolo.id}</td>
+                <td>${ruolo.nome}</td>
+            </tr>
+        </c:forEach>
+    </table>
+</body>
+</html>

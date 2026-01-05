@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="it.exolab.mapper.UtenteMapper">
+
+
+    <insert id="insert" parameterType="it.exolab.model.Utente">
+        INSERT INTO utente (nome, cognome, email, password, telefono, ruolo_id)  VALUES (#{nome}, #{cognome}, #{email}, #{password}, #{telefono}, #{ruolo_id})
+    </insert>
+
+    <update id="updatePassword" parameterType="it.exolab.model.Utente">
+        UPDATE utente SET password = #{password} WHERE id = #{id}
+    </update>
+
+    <select id="findById" resultType="it.exolab.model.Utente" parameterType="Long">
+        SELECT * FROM utente WHERE id = #{id}
+    </select>
+    
+    <select id="findByEmail" resultType="it.exolab.model.Utente" parameterType="String">
+    SELECT * FROM utente WHERE email = #{email}
+</select>
+
+
+</mapper>
